@@ -231,6 +231,15 @@ fn main() -> Result<()> {
             }
         }
 
+        Commands::Clear => {
+            if confirm("Are you sure you want to remove ALL the tickets?")? {
+                let removed = db.clear_tickets()?;
+                println!("Removed {} tickets.", removed.separate_with_dots());
+            } else {
+                println!("Aborted.");
+            }
+        }
+
         Commands::Drop => {
             if confirm("Are you sure you want to DROP the database?")? {
                 drop(db);

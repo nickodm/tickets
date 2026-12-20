@@ -137,6 +137,11 @@ impl Database {
         Ok(rows >= 1)
     }
 
+    /// Remove all the tickets and return how many were removed.
+    pub fn clear_tickets(self: &Self) -> Result<usize> {
+        Ok(self.conn.execute("DELETE FROM tickets", [])?)
+    }
+
     /// Count all the tickets in the database.
     pub fn count_tickets(self: &Self) -> Result<u16> {
         let mut stmt = self.conn.prepare("SELECT COUNT(*) FROM tickets")?;

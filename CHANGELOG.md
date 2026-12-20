@@ -1,6 +1,10 @@
 
 # CHANGELOG
 
+## v0.3.0
+
+- Added `clear` command to remove all the tickets while keeping the companies.
+
 ## v0.2.1 - Windows Problems
 
 - Added rusqlite3 bundled feature, so the SQLite engine is always included with the executable and doesn't need dynamic libraries. (2cfabfd)

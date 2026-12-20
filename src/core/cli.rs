@@ -10,7 +10,7 @@ const STYLES: Styles = Styles::styled()
     .literal(AnsiColor::Green.on_default());
 
 #[derive(Parser)]
-#[command(name = "tickets", version = "0.2.1", styles = STYLES)]
+#[command(name = "tickets", version = "0.3.0", styles = STYLES)]
 pub struct Cli {
     /// Specify the database's path.
     #[arg(long)]
@@ -66,6 +66,9 @@ pub enum Commands {
 
     /// Export the database as CSV
     Csv { path: Option<PathBuf> },
+
+    /// Remove all the tickets, keeping the companies. CANNOT BE UNDONE!
+    Clear,
 
     /// Drop the database. CANNOT BE UNDONE!
     Drop,

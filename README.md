@@ -56,6 +56,7 @@ Commands:
   list       List tickets in the database
   summary    Summary all the tickets
   companies  Manage companies in the database
+  clear      Remove all the tickets, keeping the companies. CANNOT BE UNDONE!
   csv        Export the database as CSV
   drop       Drop the database. CANNOT BE UNDONE!
   backup     Create a backup of the database
@@ -117,6 +118,9 @@ tickets remove 3
 
 # Remove a range of tickets from ID 5 to 10
 tickets remove 5 --to 10
+
+# Remove all tickets but keep the companies (asks for confirmation)
+tickets clear
 ```
 
 ### 5. Summary & Goal Tracking
